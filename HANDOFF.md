@@ -34,6 +34,12 @@ is next in the Weft port). This page only records the state an agent picks up.
 - Single player runs on the server thread, where the window's player is a guest. `guest_view`
   (`game/lan_mobs.rs`) used to clear the guest's team allies, so mobs on the player's team (InvasionV2's
   Skeleton Piglins) still hunted them; it now keeps them (492782d058). InvasionV2 is pinned to that commit.
+- InvasionV2's invader pathfinding is measured, not guessed: the kit in
+  `~/Documents/Playground/MinecraftMod/mods-port/invasionv2/tools/pathtest/` (README there) builds the mod into
+  `target/mixtest/fast`, runs packs of every invader kind against the reactor at its highest, and logs who
+  reached it and, for the rest, what each was doing (`INVASIONV2_DEBUG` traces). Last run (2026-11-27,
+  `mix`, 3 of each of 12 kinds): 36/36 reached the reactor at its highest in 6 minutes. The world's own leftover
+  magma cubes in `highest_world` are not invaders and never move; ignore them in the counts.
 - Testing a game window on DP-1 without it flashing on the main monitor: copy the Save The City
   `tools/desktop.py`, change its catcher's `indexOf("polytoria")` to `indexOf("horizon")`, `catch-start` before
   launching and `catch-stop` after.
