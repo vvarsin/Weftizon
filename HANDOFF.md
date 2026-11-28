@@ -33,7 +33,8 @@ is next in the Weft port). This page only records the state an agent picks up.
 - InvasionV2 native mod repinned to this tree; NATIVE_HOOKS_API is now 645 (bundles at 413 still load).
 - Single player runs on the server thread, where the window's player is a guest. `guest_view`
   (`game/lan_mobs.rs`) used to clear the guest's team allies, so mobs on the player's team (InvasionV2's
-  Skeleton Piglins) still hunted them; it now keeps them (492782d058). InvasionV2 is pinned to that commit.
+  Skeleton Piglins) still hunted them; it now keeps them (492782d058). InvasionV2 is now pinned to c9b38297d8
+  (mannequins wear their profile's `texture` patch: Herobrine's skin), and `wz_mixbuild.sh` builds from it.
 - InvasionV2's invader pathfinding is measured, not guessed: the kit in
   `~/Documents/Playground/MinecraftMod/mods-port/invasionv2/tools/pathtest/` (README there) builds the mod into
   `target/mixtest/fast`, runs packs of every invader kind against the reactor at its highest, and logs who
