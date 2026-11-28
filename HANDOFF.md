@@ -38,9 +38,12 @@ is next in the Weft port). This page only records the state an agent picks up.
 - InvasionV2's invader pathfinding is measured, not guessed: the kit in
   `~/Documents/Playground/MinecraftMod/mods-port/invasionv2/tools/pathtest/` (README there) builds the mod into
   `target/mixtest/fast`, runs packs of every invader kind against the reactor at its highest, and logs who
-  reached it and, for the rest, what each was doing (`INVASIONV2_DEBUG` traces). Last run (2026-11-27,
-  `mix`, 3 of each of 12 kinds): 36/36 reached the reactor at its highest in 6 minutes. The world's own leftover
-  magma cubes in `highest_world` are not invaders and never move; ignore them in the counts.
+  reached it and, for the rest, what each was doing (`INVASIONV2_DEBUG` traces). Invaders run on a progress watchdog
+  (`watch_tick` in the mod: help up a step at 3 s, own way at 8, a step on at 15, put further on its map at 25,
+  and a 30 s no-nearer clock), with a separate map for three-high bodies. Last run (2026-11-28, `mix`, 3 of
+  each of 12 kinds): 36/36 reached the reactor at its highest, median 131 s, slowest 263 s; `soul` 12/12; a
+  real wave 25 (defenders removed) broke the reactor in under 4 minutes. The world's own leftover magma cubes
+  in `highest_world` are not invaders; the harness now tracks only the mobs it summoned.
 - Testing a game window on DP-1 without it flashing on the main monitor: copy the Save The City
   `tools/desktop.py`, change its catcher's `indexOf("polytoria")` to `indexOf("horizon")`, `catch-start` before
   launching and `catch-stop` after.
