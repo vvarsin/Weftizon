@@ -5705,6 +5705,18 @@ impl Game<'_> {
             let mob = &mut self.mobs[i];
             mob.slim = slim && skin.is_some();
             mob.skin = skin;
+            // `PlayerSkin.Patch`: a profile's `texture` (and `model`) replace
+            // the resolved skin's (`ResolvableProfile.skinPatch`), as a
+            // mannequin given `profile:{texture:"..."}` wears it. Vanilla's
+            // own textures are named without their namespace in the atlas.
+            if let Some(profile) = &mob.profile
+                && let Some(body) = &profile.body
+            {
+                mob.skin = Some(body.strip_prefix("minecraft:").unwrap_or(body).to_owned());
+                if let Some(slim) = profile.slim {
+                    mob.slim = slim;
+                }
+            }
         }
     }
     /// Puts a downloaded skin in an atlas skin slot (`SkinSlots::place`),
