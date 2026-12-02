@@ -14,6 +14,17 @@ is next in the Weft port). This page only records the state an agent picks up.
   Other public forks with upstream history: GitHub `Lciarallo/horizon-nx` (to 2026-11-15 12:49, then GPL),
   `Rayan-XOO/horizon` (to 2026-11-13).
 
+## Releases (Weftizon's own)
+
+`.github/workflows/weftizon-release.yml` publishes Weftizon releases on GitHub's hosted runners: push a tag `vX.Y.Z`
+(`git tag v0.1.1 && git push origin v0.1.1`) and it builds Linux (+ server, + musl), Windows x64/ARM64 and macOS
+arm64/x64, then posts a GitHub release with `SHA256SUMS` and the source. No Minecraft files reach CI: the archives
+carry an empty exporters bundle, so `horizon-prepare` compiles the exporters on the player's machine (needs a JDK 25).
+Upstream's `release.yml`/`nightly-build.yml` need Horizon's self-hosted runners and signing key and don't run here.
+Not done yet: a Weftizon signing key (`SHA256SUMS.sig`) and pointing the launcher's and `horizon-server update`'s
+`REPO` (`launcher/src/backend.rs`, `crates/horizon-server/src/update.rs`) at `vvarsin/Weftizon`; both need the
+key first, because they refuse releases signed with no key they know.
+
 ## Second upstream sync (2026-11-26, to `4626921895`)
 
 6 224 upstream commits. What kept the modding layer working, beyond the first sync's notes below:
